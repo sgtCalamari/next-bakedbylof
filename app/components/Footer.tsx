@@ -8,12 +8,12 @@ const Footer = () => {
     <footer className='navbar bg-neutral bottom-0 sticky min-h-0'>
         <div className='navbar-start text-xs text-neutral-500'>&copy; <Year /> l&ouml;f baking company</div>
         <div className='navbar-end'>
-            <SocialMediaIconLink
+            <SocialMediaLinkIcon
                 name='facebook'
                 url='https://www.facebook.com/LofandPuddingJ'
                 imageSrc='/Facebook_Logo_Secondary.png'
             />
-            <SocialMediaIconLink
+            <SocialMediaLinkIcon
                 name='instagram'
                 url='https://www.instagram.com/lofandpuddingj'
                 imageSrc='/Instagram_Glyph_White.png'
@@ -29,7 +29,7 @@ interface SocialMediaDescription {
     imageSrc: string
 }
 
-const SocialMediaIconLink = (social: SocialMediaDescription) => {
+const SocialMediaLinkIcon = (social: SocialMediaDescription) => {
     return (
         <span className='px-2'>
             <Link target='_blank' href={social.url}>
