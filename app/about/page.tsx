@@ -1,7 +1,6 @@
 import Image from 'next/image'
 import React from 'react'
 import jeremyAndJoe from '/public/photos/untitled-3428.jpg'
-import featureImage from '/public/photos/pexels-geraud-pfeiffer-6605304.jpg'
 
 export default function AboutPage() {
     return (
@@ -10,7 +9,7 @@ export default function AboutPage() {
                 <div className='hidden w-full card rounded-box place-items-center lg:flex lg:col-span-3'>
                     <Image alt='Jeremy and Joe' src={jeremyAndJoe} className='rounded-md' />
                 </div>
-                <div className='py-2 px-4 mb-2 card bg-base-300 rounded-box lg:col-start-4 lg:col-span-5'>
+                <div className='py-2 px-4 card bg-base-300 rounded-box lg:col-start-4 lg:col-span-5'>
                     <h1 className='mb-4 text-3xl font-bold text-center'>Meet Your Local Sourdough Bakers.</h1>
                     <div className='text-justify'>
                         <p className='mb-2'>Starting from meager beginnings, L&ouml;f is the pride and joy of Jeremy and Joe Martin. Based in East Longmeadow, MA, Joe and Jeremy have been baking bread for their community since 2022.</p>
@@ -20,7 +19,7 @@ export default function AboutPage() {
                         <p className='mb-2'>Between bread, bagels and cookies, we hope to become your go-to sourdough source!</p>
                     </div>
                 </div>
-                <div className='lg:hidden w-full card rounded-box place-items-center lg:col-span-3'>
+                <div className='lg:hidden mt-2 w-full card rounded-box place-items-center lg:col-span-3'>
                     <Image alt='Jeremy and Joe' src={jeremyAndJoe} className='rounded-md' />
                 </div>
             </div>
