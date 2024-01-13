@@ -20,7 +20,7 @@ export default function AboutPage() {
                         <p className='mb-2'>Between bread, bagels and cookies, we hope to become your go-to sourdough source!</p>
                     </div>
                 </div>
-                <div className='lg:hidden w-full card rounded-box place-items-center lg:flex lg:col-span-3'>
+                <div className='lg:hidden w-full card rounded-box place-items-center lg:col-span-3'>
                     <Image alt='Jeremy and Joe' src={jeremyAndJoe} className='rounded-md' />
                 </div>
             </div>
