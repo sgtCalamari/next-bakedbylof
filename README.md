@@ -40,4 +40,4 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/deploym
 
 0. Navigate to project folder
 1. Build your container: `docker build -t nextjs-docker .`
-2. Run your container: `docker run -d -t next-bakedbylof -p 3000:3000 nextjs-docker`
+2. Run your container: `docker run -d -t next-bakedbylof -p 13000:3000 nextjs-docker`
