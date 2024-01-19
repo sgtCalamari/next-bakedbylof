@@ -75,7 +75,7 @@ const ResponsiveNavDrawer = ({ navId, children }: ResponsiveNavDrawerProps) => {
             </div>
             <div className="drawer-side">
                 <label htmlFor={navId} aria-label="close sidebar" className="drawer-overlay"></label>
-                <ul className="menu p-4 w-80 min-h-full bg-base-200">
+                <ul className="menu p-4 w-64 min-h-full bg-base-200">
                     <NavbarContents />
                     <div className='divider divider-vertical' />
                     <li><Link href='/order' className='btn btn-primary btn-sm'>Order</Link></li>
