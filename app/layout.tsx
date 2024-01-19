@@ -21,8 +21,9 @@ export default function RootLayout({
     <html lang="en" data-theme="coffee">
       <body className={inter.className}>
         <WebVitals />
-        <Navbar />
-        <div className='min-h-screen'>{children}</div>
+        <Navbar>
+          <div className='min-h-screen'>{children}</div>
+        </Navbar>
         <Footer />
       </body>
     </html>
