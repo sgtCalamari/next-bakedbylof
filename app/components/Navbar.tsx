@@ -49,9 +49,9 @@ interface ProductsMenuContentsProps {
 }
 const ProductsMenuContents = ({ isDrawerContents }: ProductsMenuContentsProps) => {
     const innerHtml = [
-        <Link href='/products#bagels'>Bagels</Link>,
-        <Link href='/products#bread'>Bread</Link>,
-        <Link href='/products#cookies'>Cookies</Link>,
+        <Link href='/products#bagels' key='bagels'>Bagels</Link>,
+        <Link href='/products#bread' key='bread'>Bread</Link>,
+        <Link href='/products#cookies' key='cookies'>Cookies</Link>,
     ];
     return isDrawerContents ?
         <>{innerHtml.map(e => { return (<li key={e.key}><NavDrawerItem>{e}</NavDrawerItem></li>) })}</> :
