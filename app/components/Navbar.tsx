@@ -2,6 +2,7 @@ import React from 'react'
 import Logo from './Logo'
 import Link from 'next/link'
 import NavDrawerItem from './NavDrawerItem'
+import NavDrawerListItem from './NavDrawerListItem'
 
 interface NavbarProps {
     children: React.ReactNode;
@@ -14,13 +15,15 @@ const Navbar = ({ children }: NavbarProps) => {
         </ResponsiveNavDrawer>
     )
 }
+
 interface NavbarContentsProps {
     isDrawerContents?: boolean;
 }
+
 const NavbarContents = ({ isDrawerContents }: NavbarContentsProps) => {
     if (isDrawerContents) {
         return (<>
-            <li><NavDrawerItem><Link href='/about'>About Us</Link></NavDrawerItem></li>
+            <NavDrawerListItem><Link href='/about'>About Us</Link></NavDrawerListItem>
             <li>
                 <details>
                     <summary><NavDrawerItem><Link href='/products'>Our Products</Link></NavDrawerItem></summary>
@@ -44,9 +47,11 @@ const NavbarContents = ({ isDrawerContents }: NavbarContentsProps) => {
         </>);
     }
 }
+
 interface ProductsMenuContentsProps {
     isDrawerContents?: boolean;
 }
+
 const ProductsMenuContents = ({ isDrawerContents }: ProductsMenuContentsProps) => {
     const innerHtml = [
         <Link href='/products#bagels' key='bagels'>Bagels</Link>,
@@ -54,7 +59,7 @@ const ProductsMenuContents = ({ isDrawerContents }: ProductsMenuContentsProps) =
         <Link href='/products#cookies' key='cookies'>Cookies</Link>,
     ];
     return isDrawerContents ?
-        <>{innerHtml.map(e => { return (<li key={e.key}><NavDrawerItem>{e}</NavDrawerItem></li>) })}</> :
+        <>{innerHtml.map(e => { return (<NavDrawerListItem key={e.key}>{e}</NavDrawerListItem>) })}</> :
         <>{innerHtml.map(e => { return (<li key={e.key}>{e}</li>) })}</>;
 }
 
@@ -96,7 +101,7 @@ const ResponsiveNavDrawer = ({ navId, children }: ResponsiveNavDrawerProps) => {
                 <ul className="menu p-4 w-64 min-h-full bg-base-200">
                     <NavbarContents isDrawerContents />
                     <div className='divider divider-vertical' />
-                    <li><Link href='/order' className='btn btn-primary btn-sm'><NavDrawerItem>Order</NavDrawerItem></Link></li>
+                    <NavDrawerListItem><Link href='/order' className='btn btn-primary btn-sm'>Order</Link></NavDrawerListItem>
                 </ul>
             </div>
         </div>
