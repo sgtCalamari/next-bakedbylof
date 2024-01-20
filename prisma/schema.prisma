@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model orderItems {
+  id       String @id @default(auto()) @map("_id") @db.ObjectId
+  order    String @db.ObjectId
+  product  String @db.ObjectId
+  quantity Int
+}
+
+model orderSchedules {
+  id         String @id @default(auto()) @map("_id") @db.ObjectId
+  modelOrder String @db.ObjectId
+  owner      String @db.ObjectId
+  weeks      Int
+}
+
+model orders {
+  id      String   @id @default(auto()) @map("_id") @db.ObjectId
+  duedate DateTime @db.Date
+  owner   String   @db.ObjectId
+}
+
+model productCategories {
+  id   String @id @default(auto()) @map("_id") @db.ObjectId
+  name String
+}
+
+model products {
+  id       String @id @default(auto()) @map("_id") @db.ObjectId
+  category String @db.ObjectId
+  name     String
+  price    Float
+}
+
+model scheduledOrders {
+  id       String @id @default(auto()) @map("_id") @db.ObjectId
+  orderId  String @db.ObjectId
+  schedule String @db.ObjectId
+}
+
+model users {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  email String
+  name  String
+  phone String
+}

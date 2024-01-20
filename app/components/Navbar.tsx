@@ -1,6 +1,7 @@
 import React from 'react'
 import Logo from './Logo'
 import Link from 'next/link'
+import NavDrawerItem from './NavDrawerItem'
 
 interface NavbarProps {
     children: React.ReactNode;
@@ -9,35 +10,52 @@ interface NavbarProps {
 const Navbar = ({ children }: NavbarProps) => {
     return (
         <ResponsiveNavDrawer navId="nav-drawer">
-            { children }
+            {children}
         </ResponsiveNavDrawer>
     )
 }
-
-const NavbarContents = () => {
-    return (
-        <>
+interface NavbarContentsProps {
+    isDrawerContents?: boolean;
+}
+const NavbarContents = ({ isDrawerContents }: NavbarContentsProps) => {
+    if (isDrawerContents) {
+        return (<>
+            <li><NavDrawerItem><Link href='/about'>About Us</Link></NavDrawerItem></li>
+            <li>
+                <details>
+                    <summary><NavDrawerItem><Link href='/products'>Our Products</Link></NavDrawerItem></summary>
+                    <ul className='p-2'>
+                        <ProductsMenuContents isDrawerContents />
+                    </ul>
+                </details>
+            </li>
+        </>);
+    } else {
+        return (<>
             <li><Link href='/about'>About Us</Link></li>
             <li>
                 <details>
                     <summary><Link href='/products'>Our Products</Link></summary>
                     <ul className='p-2'>
-                        <ProductsMenuContents />
+                        <ProductsMenuContents isDrawerContents />
                     </ul>
                 </details>
             </li>
-        </>
-    )
+        </>);
+    }
 }
-
-const ProductsMenuContents = () => {
-    return (
-        <>
-            <li><Link href='/products#bagels'>Bagels</Link></li>
-            <li><Link href='/products#bread'>Bread</Link></li>
-            <li><Link href='/products#cookies'>Cookies</Link></li>
-        </>
-    )
+interface ProductsMenuContentsProps {
+    isDrawerContents?: boolean;
+}
+const ProductsMenuContents = ({ isDrawerContents }: ProductsMenuContentsProps) => {
+    const innerHtml = [
+        <Link href='/products#bagels' key='bagels'>Bagels</Link>,
+        <Link href='/products#bread' key='bread'>Bread</Link>,
+        <Link href='/products#cookies' key='cookies'>Cookies</Link>,
+    ];
+    return isDrawerContents ?
+        <>{innerHtml.map(e => { return (<li key={e.key}><NavDrawerItem>{e}</NavDrawerItem></li>) })}</> :
+        <>{innerHtml.map(e => { return (<li key={e.key}>{e}</li>) })}</>;
 }
 
 interface ResponsiveNavDrawerProps {
@@ -50,7 +68,7 @@ const ResponsiveNavDrawer = ({ navId, children }: ResponsiveNavDrawerProps) => {
         <div className="drawer">
             <input id={navId} type="checkbox" className="drawer-toggle" />
             <div className="drawer-content flex flex-col">
-                <div className="w-full navbar bg-neutral">
+                <div className="w-full navbar bg-base-300">
                     <div className="navbar-start">
                         <div className='hidden lg:block'><Logo /></div>
                         <div className='lg:hidden'>
@@ -62,7 +80,7 @@ const ResponsiveNavDrawer = ({ navId, children }: ResponsiveNavDrawerProps) => {
                     <div className="navbar-center">
                         <div className="lg:hidden"><Logo /></div>
                         <div className="flex-none hidden lg:block">
-                            <ul tabIndex={0} className="menu menu-sm menu-horizontal mt-3 z-[1] p-2 shadow rounded-box">
+                            <ul tabIndex={0} className="menu menu-sm menu-horizontal mt-3 z-[1] p-2">
                                 <NavbarContents />
                             </ul>
                         </div>
@@ -76,9 +94,9 @@ const ResponsiveNavDrawer = ({ navId, children }: ResponsiveNavDrawerProps) => {
             <div className="drawer-side">
                 <label htmlFor={navId} aria-label="close sidebar" className="drawer-overlay"></label>
                 <ul className="menu p-4 w-64 min-h-full bg-base-200">
-                    <NavbarContents />
+                    <NavbarContents isDrawerContents />
                     <div className='divider divider-vertical' />
-                    <li><Link href='/order' className='btn btn-primary btn-sm'>Order</Link></li>
+                    <li><Link href='/order' className='btn btn-primary btn-sm'><NavDrawerItem>Order</NavDrawerItem></Link></li>
                 </ul>
             </div>
         </div>
