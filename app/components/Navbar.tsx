@@ -1,6 +1,7 @@
 import React from 'react'
 import Logo from './Logo'
 import Link from 'next/link'
+import NavDrawerItem from './NavDrawerItem'
 
 interface NavbarProps {
     children: React.ReactNode;
@@ -9,35 +10,52 @@ interface NavbarProps {
 const Navbar = ({ children }: NavbarProps) => {
     return (
         <ResponsiveNavDrawer navId="nav-drawer">
-            { children }
+            {children}
         </ResponsiveNavDrawer>
     )
 }
-
-const NavbarContents = () => {
-    return (
-        <>
+interface NavbarContentsProps {
+    isDrawerContents?: boolean;
+}
+const NavbarContents = ({ isDrawerContents }: NavbarContentsProps) => {
+    if (isDrawerContents) {
+        return (<>
+            <li><NavDrawerItem><Link href='/about'>About Us</Link></NavDrawerItem></li>
+            <li>
+                <details>
+                    <summary><NavDrawerItem><Link href='/products'>Our Products</Link></NavDrawerItem></summary>
+                    <ul className='p-2'>
+                        <ProductsMenuContents isDrawerContents />
+                    </ul>
+                </details>
+            </li>
+        </>);
+    } else {
+        return (<>
             <li><Link href='/about'>About Us</Link></li>
             <li>
                 <details>
                     <summary><Link href='/products'>Our Products</Link></summary>
                     <ul className='p-2'>
-                        <ProductsMenuContents />
+                        <ProductsMenuContents isDrawerContents />
                     </ul>
                 </details>
             </li>
-        </>
-    )
+        </>);
+    }
 }
-
-const ProductsMenuContents = () => {
-    return (
-        <>
-            <li><Link href='/products#bagels'>Bagels</Link></li>
-            <li><Link href='/products#bread'>Bread</Link></li>
-            <li><Link href='/products#cookies'>Cookies</Link></li>
-        </>
-    )
+interface ProductsMenuContentsProps {
+    isDrawerContents?: boolean;
+}
+const ProductsMenuContents = ({ isDrawerContents }: ProductsMenuContentsProps) => {
+    const innerHtml = [
+        <Link href='/products#bagels'>Bagels</Link>,
+        <Link href='/products#bread'>Bread</Link>,
+        <Link href='/products#cookies'>Cookies</Link>,
+    ];
+    return isDrawerContents ?
+        <>{innerHtml.map(e => { return (<li key={e.key}><NavDrawerItem>{e}</NavDrawerItem></li>) })}</> :
+        <>{innerHtml.map(e => { return (<li key={e.key}>{e}</li>) })}</>;
 }
 
 interface ResponsiveNavDrawerProps {
@@ -76,9 +94,9 @@ const ResponsiveNavDrawer = ({ navId, children }: ResponsiveNavDrawerProps) => {
             <div className="drawer-side">
                 <label htmlFor={navId} aria-label="close sidebar" className="drawer-overlay"></label>
                 <ul className="menu p-4 w-64 min-h-full bg-base-200">
-                    <NavbarContents />
+                    <NavbarContents isDrawerContents />
                     <div className='divider divider-vertical' />
-                    <li><Link href='/order' className='btn btn-primary btn-sm'>Order</Link></li>
+                    <li><Link href='/order' className='btn btn-primary btn-sm'><NavDrawerItem>Order</NavDrawerItem></Link></li>
                 </ul>
             </div>
         </div>
