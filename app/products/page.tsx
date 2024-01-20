@@ -21,7 +21,7 @@ const ProductsPage = () => {
                     image={bread} 
                     imageAlt='bread'
                     title='Sourdough Bread' 
-                    description='Sourdough bread is l&ouml;f&quot;s longest-standing and namesake product. Naturally leavened using sourdough starter instead of commercial yeast, each loaf is made by hand and takes two whole days to go from start to finish! Our plain l&ouml;f is most popular, but make sure to check out our many varities&ndash;Garlic Parmesan, Cheddar Jalapeno, Cinnamon and Apples & Cinnamon&ndash;and seasonal offerings, too!' 
+                    description='Sourdough bread is l&ouml;f&apos;s longest-standing and namesake product. Naturally leavened using sourdough starter instead of commercial yeast, each loaf is made by hand and takes two whole days to go from start to finish! Our plain l&ouml;f is most popular, but make sure to check out our many varities&ndash;Garlic Parmesan, Cheddar Jalapeno, Cinnamon and Apples & Cinnamon&ndash;and seasonal offerings, too!' 
                 />
                 <ProductCard 
                     id='cookies' 

@@ -50,7 +50,7 @@ const ResponsiveNavDrawer = ({ navId, children }: ResponsiveNavDrawerProps) => {
         <div className="drawer">
             <input id={navId} type="checkbox" className="drawer-toggle" />
             <div className="drawer-content flex flex-col">
-                <div className="w-full navbar bg-neutral">
+                <div className="w-full navbar bg-base-300">
                     <div className="navbar-start">
                         <div className='hidden lg:block'><Logo /></div>
                         <div className='lg:hidden'>
@@ -62,7 +62,7 @@ const ResponsiveNavDrawer = ({ navId, children }: ResponsiveNavDrawerProps) => {
                     <div className="navbar-center">
                         <div className="lg:hidden"><Logo /></div>
                         <div className="flex-none hidden lg:block">
-                            <ul tabIndex={0} className="menu menu-sm menu-horizontal mt-3 z-[1] p-2 shadow rounded-box">
+                            <ul tabIndex={0} className="menu menu-sm menu-horizontal mt-3 z-[1] p-2">
                                 <NavbarContents />
                             </ul>
                         </div>

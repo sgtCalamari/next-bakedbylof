@@ -17,7 +17,11 @@ const config: Config = {
   },
   plugins: [require("daisyui")],
   daisyui: {
-    themes: ["retro","coffee","business"],
+    themes: [
+      "coffee",
+      "nord",
+      "bumblebee",
+    ],
   }
 }
 export default config
