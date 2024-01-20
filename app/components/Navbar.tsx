@@ -40,7 +40,7 @@ const NavbarContents = ({ isDrawerContents }: NavbarContentsProps) => {
                 <details>
                     <summary><Link href='/products'>Our Products</Link></summary>
                     <ul className='p-2'>
-                        <ProductsMenuContents isDrawerContents />
+                        <ProductsMenuContents />
                     </ul>
                 </details>
             </li>
