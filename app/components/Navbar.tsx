@@ -3,6 +3,7 @@ import Logo from './Logo'
 import Link from 'next/link'
 import NavDrawerItem from './NavDrawerItem'
 import NavDrawerListItem from './NavDrawerListItem'
+import ProductMenuToggle from './ProductMenuToggle'
 
 interface NavbarProps {
     children: React.ReactNode;
@@ -38,9 +39,9 @@ const NavbarContents = ({ isDrawerContents }: NavbarContentsProps) => {
             <li><Link href='/about'>About Us</Link></li>
             <li>
                 <details>
-                    <summary><Link href='/products'>Our Products</Link></summary>
-                    <ul className='p-2'>
-                        <ProductsMenuContents isDrawerContents />
+                    <summary id='products-menu'><Link href='/products'>Our Products</Link></summary>
+                    <ul tabIndex={0} className='z-[1] p-2'>
+                        <ProductsMenuContents />
                     </ul>
                 </details>
             </li>
@@ -60,7 +61,7 @@ const ProductsMenuContents = ({ isDrawerContents }: ProductsMenuContentsProps) =
     ];
     return isDrawerContents ?
         <>{innerHtml.map(e => { return (<NavDrawerListItem key={e.key}>{e}</NavDrawerListItem>) })}</> :
-        <>{innerHtml.map(e => { return (<li key={e.key}>{e}</li>) })}</>;
+        <>{innerHtml.map(e => { return (<li key={e.key}><ProductMenuToggle>{e}</ProductMenuToggle></li>) })}</>;
 }
 
 interface ResponsiveNavDrawerProps {
