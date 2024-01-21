@@ -14,7 +14,7 @@ export default function GlobalError({ error, reset }: {
                     <div className='hero-content text-center text-neutral-content'>
                         <div className='block p-8 bg-neutral-600 bg-opacity-55 rounded-lg'>
                             <h1 className='mb-5 text-5xl font-bold'>Something Went Wrong</h1>
-                            <p className='mb-5 text-lg'>Great googly-moogly! That's a sour-don't.</p>
+                            <p className='mb-5 text-lg'>Great googly&dash;moogly! That's a sour&dash;don&apos;t.</p>
                             <Link className='btn btn-accent' href='/'>Go Home</Link>
                         </div>
                     </div>
