@@ -92,7 +92,7 @@ const ResponsiveNavDrawer = ({ navId, children }: ResponsiveNavDrawerProps) => {
                         </div>
                     </div>
                     <div className='navbar-end'>
-                        <Link href='/order' className='btn btn-primary'>Order</Link>
+                        <Link href='https://order.bakedbylof.com' className='btn btn-primary'>Order</Link>
                     </div>
                 </div>
                 {children}
@@ -102,7 +102,7 @@ const ResponsiveNavDrawer = ({ navId, children }: ResponsiveNavDrawerProps) => {
                 <ul className="menu p-4 w-64 min-h-full bg-base-200">
                     <NavbarContents isDrawerContents />
                     <div className='divider divider-vertical' />
-                    <NavDrawerListItem><Link href='/order' className='btn btn-primary btn-sm'>Order</Link></NavDrawerListItem>
+                    <NavDrawerListItem><Link href='https://order.bakedbylof.com' className='btn btn-primary btn-sm'>Order</Link></NavDrawerListItem>
                 </ul>
             </div>
         </div>
