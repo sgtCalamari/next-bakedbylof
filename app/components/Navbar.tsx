@@ -4,6 +4,7 @@ import Link from 'next/link'
 import NavDrawerItem from './NavDrawerItem'
 import NavDrawerListItem from './NavDrawerListItem'
 import ProductMenuToggle from './ProductMenuToggle'
+import MenuDownload from './MenuDownload'
 
 interface NavbarProps {
     children: React.ReactNode;
@@ -33,6 +34,7 @@ const NavbarContents = ({ isDrawerContents }: NavbarContentsProps) => {
                     </ul>
                 </details>
             </li>
+            <NavDrawerListItem><MenuDownload></MenuDownload></NavDrawerListItem>
         </>);
     } else {
         return (<>
@@ -45,6 +47,7 @@ const NavbarContents = ({ isDrawerContents }: NavbarContentsProps) => {
                     </ul>
                 </details>
             </li>
+            <li><MenuDownload></MenuDownload></li>
         </>);
     }
 }
