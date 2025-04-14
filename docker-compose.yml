@@ -1,0 +1,7 @@
+name: bakedbylof
+services:
+    bakedbylof:
+        ports:
+            - 13000:3000
+        restart: unless-stopped
+        image: bakedbylof
